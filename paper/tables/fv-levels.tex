@@ -1,0 +1,16 @@
+\begin{table}[!htb]
+\caption{Formal Verification levels. A level needs every requirement in its row.}
+\label{tab:fvlevels}
+\centering\footnotesize
+\begin{tabular}{@{}L{.17}L{.81}@{}}
+\toprule
+Level & Requirements \\
+\midrule
+Level 0, Weak & Score below 40, or the specification is not public, or only isolated checks, or a critical property is left unproved, or no signature from a person, firm or pseudonym with prior public work. \\
+\addlinespace
+Level 1, Moderate & Score 40 to 74. Public specification. The specification catches at least 70\,\% of injected bugs. No critical property left open. \\
+\addlinespace
+Level 2, Strong & Score 75 or more. Specification mapped and independently reviewed within 24 months. The specification catches at least 90\,\% of injected bugs. Every critical property proved without bound. Proof bound to the deployed code, including any circuit. Assumptions, premises, and known tool bugs named. \\
+\bottomrule
+\end{tabular}
+\end{table}

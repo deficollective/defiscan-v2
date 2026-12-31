@@ -1,0 +1,8 @@
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1\linewidth}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1\linewidth}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+% One requirement per line inside a p-column cell.
+\newcommand{\tabitem}{\par\hangindent=0.9em\hangafter=1\noindent\textbullet\hspace{0.35em}}
+% Narrow centred column for one criterion value (Y, P, N).
+\newcolumntype{C}{>{\centering\arraybackslash}p{1.1em}}

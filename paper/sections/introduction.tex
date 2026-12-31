@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:intro}
+A protocol is not trust-minimized when an admin or a governance vote can upgrade or change its contracts without notice, when its logic is not verified to do what it claims, or when it reveals more about its users than it says. DeFiScan checks three conditions against public evidence (Table~\ref{tab:conditions}). The first is counterparty risk: the risk that a party other than the user, such as an admin key, a governance vote, an external dependency or a frontend operator, can change, freeze or take what the user holds.
+
+\input{tables/conditions}
+
+Each axis is scored from 0 to 100, and every score links to its evidence: a contract, a transaction, a proof, or a network capture. A score that is not already an integer is rounded half up. Scores are kept current from their evidence, so an upgrade or a rotated signer changes the affected scores without waiting for a new review. An optional stage sums up the scores in one line.
+
+This paper specifies how each of the seven scores is computed, how the scores map to a stage, and which events change a score. It is an effort to help users and developers of DeFi find and build protocols aligned with CROPS (censorship resistance, open source, privacy and security)~\citep{donno2026}.
+
+\paragraph{What DeFiScan is not:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item a guarantee that a protocol is bug-free. A proof covers the properties someone wrote down and nothing else~\citep{pereira2026};
+  \item a rating of economic risk, regulatory risk, user experience, or financial performance;
+  \item a measure of anonymity-set size. Privacy here is what is revealed and to whom, not how large a set one hides in.
+\end{itemize}

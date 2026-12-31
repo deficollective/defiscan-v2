@@ -1,0 +1,23 @@
+\section{Formal Verification}
+\label{sec:fv}
+\emph{Is the deployed code proved to do what it claims?} ``Formally verified'' can mean one property checked on an old commit, or a full specification proved on the deployed code and re-run on every change. This axis grades the effort, not the label. An effort has four parts: a public specification mapped clause by clause to formal statements~\citep{aavecertora}; the result of running a prover against it; the link between the proved code and the deployed code; and a signature from a person, firm or pseudonym with prior public verification work. An effort with no such signature scores zero. Proofs written by hand by verification engineers count exactly as much as proofs produced with tools or AI assistance~\citep{hirai2026}. The first three are graded (Table~\ref{tab:fvcomponents}); the signature is a condition for any score.
+
+\paragraph{Effort score.} Each check is marked yes (1), partial (0.5) or no (0). The effort score $s$ is the sum of the marks weighted by their points, divided by 100, so $0\le s\le 1$. Injected bugs test the specification itself: small faults are planted in the code, such as a flipped comparison or a dropped check, and the share the specification catches shows how much of the code's behavior it constrains~\citep{kirstein2022}. The deployment checks ask for the proved code to match the deployed bytecode and for the proofs to run again on every change \citep{toman2025,ferles2025,kdss}.
+
+\input{tables/fv-components}
+
+\paragraph{Coverage.} A proof protects only the code it covers, and that code may not be where the risk is~\citep{pereira2026}. A vault can hold every asset while a separate contract decides withdrawals and an oracle sets collateral values; proving the vault alone leaves both outside the proof. Coverage is therefore measured two ways: $V$, the share of the protocol's value held in verified contracts; and $P$, the share of critical paths a proof covers. A critical path is anything the funds rely on, whether or not it holds them: custody, the logic that decides who may move funds, price feeds, the verification of zero-knowledge proofs, upgrades and external dependencies. A path counts 1 when it is proved down to the deployed code, 0.5 when one link is a named assumption, and 0 otherwise. The lower of the two is kept:
+\begin{equation}
+  U \;=\; 100\, s\,\min(V,\ P).
+  \label{eq:fvscore}
+\end{equation}
+When a protocol has several efforts, each contract and each path takes the best effort that covers it.
+
+\paragraph{Levels.} Each level has requirements, and a level needs every one of them (Table~\ref{tab:fvlevels}). A property is critical when its failure lets someone take, lock or misprice user funds. An effort that misses a Level~1 requirement is held at 39, and one that misses a Level~2 requirement is held at 74:
+\begin{equation}
+  \mathrm{FV} \;=\; \min\bigl(\mathrm{round}(U),\ \mathrm{cap}\bigr),\qquad \mathrm{cap}\in\{39,\ 74,\ 100\}.
+  \label{eq:fv}
+\end{equation}
+Points elsewhere do not make up for a missing requirement. An effort with a complete specification and full coverage, but no link to the deployed code, stays at 74. Level~2 asks for every critical property to be proved without a bound, not checked up to a bounded depth~\citep{kirstein2025}, and for known tool bugs to be named~\citep{leonardoalt2026,reilabs2026}. Continuous re-proof is required only when the code or a modeled dependency can change. Immutable bytecode that still matches receives the deployment points after a single verification, since code deployed in an earlier transaction can no longer be destroyed and replaced at the same address~\citep{eip6780}. The report must list every property that was considered and left open; without that list Level~2 is impossible.
+
+\input{tables/fv-levels}

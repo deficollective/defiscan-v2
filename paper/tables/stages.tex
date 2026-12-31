@@ -1,0 +1,18 @@
+\begin{table}[!htb]
+\caption{From scores to stages. A protocol reaches a stage only if it meets every requirement in that row and in the rows above it; Others is the residual class.}
+\label{tab:stages}
+\centering\footnotesize
+\begin{tabular}{@{}L{.24}L{.19}L{.51}@{}}
+\toprule
+Stage & Scores & Checks \\
+\midrule
+\textbf{Others} \newline \emph{Not a stage: the protocol fails at least one Stage~0 requirement.} & None & Custodial, undocumented, closed source, or source not verified. \\
+\addlinespace
+\textbf{Stage 0, Verifiable} \newline \emph{The protocol meets the minimum criteria to be verifiably evaluated.} & None (entry check). & \textbf{Non-custodial.} The protocol must be non-custodial. \textbf{Documented.} It must be publicly documented. \textbf{Source availability.} The source code must be publicly available, and every contract that holds or controls funds must have verified source on a public verifier. \\
+\addlinespace
+\textbf{Stage 1, Mitigated} \newline \emph{Critical admin permissions sit behind a 7-day delay or a Security Council.} & At least 40 on each of the five control axes. Formal Verification is not required. & \textbf{Permissions.} Every admin that can move funds must sit behind a 7-day delay or a Security Council (Section~\ref{sec:admin}). \textbf{Chain.} The chain must be Ethereum or an L2 at ETHBEAT Stage~1 or above. \\
+\addlinespace
+\textbf{Stage 2, Trust-Minimized} \newline \emph{Remaining powers are on-chain with a 30-day exit window, and critical logic is formally verified.} & At least 75 on every axis drawn: the five control axes, and Privacy where the protocol promises privacy. Formal Verification at Level~2. & \textbf{Permissions.} Every remaining permission must be revoked or held by on-chain governance with a 30-day exit window. \textbf{Chain.} The chain must be Ethereum or an L2 at ETHBEAT Stage~2. \\
+\bottomrule
+\end{tabular}
+\end{table}

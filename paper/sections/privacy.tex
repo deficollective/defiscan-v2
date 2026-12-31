@@ -1,0 +1,18 @@
+\section{Privacy}
+\label{sec:privacy}
+\emph{What does using the protocol reveal, and to whom?} Every protocol is asked five questions, adapted from ETHBEAT's adversary model and graded on what a user gets by default (Table~\ref{tab:privacy}).
+
+Questions 1, 2, 3 and 5 are graded on five steps (Table~\ref{tab:ladders}). Question~4 is asked at four layers: network, RPC and reads, ordering, and application. Each layer scores 0 with no protection, 33 when protection exists but is off by default, 67 when it is on by default but a trusted party can still observe, and 100 when it is on by default and no single party can observe. The grade is the average of the four. The score is
+\begin{equation}
+  \mathrm{Privacy} \;=\; 0.15\,s_1+0.15\,s_2+0.30\,s_3+0.20\,s_4+0.20\,s_5 .
+  \label{eq:privacy}
+\end{equation}
+Question~3 has the largest weight because anyone can read the chain, the record is permanent, and analysis of it improves over time, which is also why data hidden on-chain today needs encryption that resists future quantum attacks~\citep{fips203}. A confidential token that hides amounts but not addresses grades 25 on question~3~\citep{erc7984}.
+
+On question~4, a trusted execution environment or a protected order-flow channel grades 67 at best on that layer: its operator or builder can still observe or exploit what it sees \citep{passerat2026,sunnyside2026,heimbach2026}. Anonymized RPC reads, encrypted mempools and frame transactions show how the RPC, ordering and application layers can reach 100 \citep{morris2026,choi2026,lin2026,eip8141,wahrstatter2026}. On question~5, the power to order transactions is also a power to exclude users~\citep{wu2026}, and a Security Council that can freeze stolen funds can freeze a user too~\citep{green2026}.
+
+The axis is drawn only for protocols that promise privacy. Frontend leaks concern every protocol, so they count on Access. Privacy systems are reviewed by ETHBEAT; reports link to an ETHBEAT privacy review where one exists.
+
+\input{tables/privacy-questions}
+
+\input{tables/privacy-ladders}
