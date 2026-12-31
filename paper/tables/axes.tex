@@ -1,0 +1,24 @@
+\begin{table}[!htb]
+\caption{The seven axes.}
+\label{tab:axes}
+\centering\footnotesize
+\begin{tabular}{@{}L{.14}L{.28}L{.31}L{.215}@{}}
+\toprule
+Axis & Question & Best & Worst \\
+\midrule
+Admin Control & What can one admin key do to user funds? & Immutable contracts: no key reaches funds, or only after a delay of 7 days or more & One key reaches all funds with no delay \\
+\addlinespace
+Dependencies & Which parts of the protocol depend on an external party, and how much? & No external dependency & Most funds depend on one external party \\
+\addlinespace
+Access & How many independent frontends exist, and do they leak user data? & Two or more, instructions for self-hosting, and the best one sends no user data to third parties & None and no instructions for self-hosting, or only one, which forces its own RPC or leaks or collects user data (Table~\ref{tab:frontend}) \\
+\addlinespace
+Verifiability & Can anyone check the code? & Source verified, audited, small codebase, bug bounty & Source not verified \\
+\addlinespace
+Governance & How much can a vote move, and how fast? & Votes reach no funds, or act only after 10 days or more from proposal to execution & A vote moves all funds within a day \\
+\addlinespace
+Formal Verification & Is the deployed code proved to do what it claims? & Signature from person, firm or pseudonym; listed properties proved for deployed code under named assumptions; critical paths covered; re-proved on every change & No proof found \\
+\addlinespace
+Privacy & What does using the protocol reveal, and to whom? & User data is obfuscated or anonymized, and nobody can link it to the user & User data is exposed on-chain and off-chain, to anyone \\
+\bottomrule
+\end{tabular}
+\end{table}

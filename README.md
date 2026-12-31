@@ -4,6 +4,10 @@ DeFiScan is dedicated to increasing transparency and trust in the decentralized 
 
 View the results of our work here: https://defiscan.info.
 
+## Framework paper (v2.0 draft)
+
+The DeFiScan v2 methodology is published as a paper for public review: **[paper/](paper/)** ([PDF](paper/defiscan-v2.pdf), LaTeX sources, open questions and how to cite). Feedback is welcome as issues or pull requests.
+
 ## Getting Started with DeFiDisco
 
 **For Researchers**: Want to analyze DeFi protocols? Start with our [Researcher Guide](https://docs.defiscan.info/#/researchers/getting-started)

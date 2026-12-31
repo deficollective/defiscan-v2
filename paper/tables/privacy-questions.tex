@@ -1,0 +1,20 @@
+\begin{table}[!htb]
+\caption{The five privacy questions.}
+\label{tab:privacy}
+\centering\footnotesize
+\begin{tabular}{@{}R{.02}L{.35}L{.24}L{.25}R{.07}@{}}
+\toprule
+ & Question & Best & Worst & Weight \\
+\midrule
+1 & What does the operator keep? & Nothing beyond the request & A legal identity tied to addresses & 15\,\% \\
+\addlinespace
+2 & What do third parties receive? & Nothing & An address together with a legal identity & 15\,\% \\
+\addlinespace
+3 & What can anyone read on-chain? & Not even that the action happened & Sender and receiver addresses, amounts and full history & 30\,\% \\
+\addlinespace
+4 & Is the user protected at the network, RPC, ordering and application layers? & On by default, and no single party can observe & No protection & 20\,\% \\
+\addlinespace
+5 & Who can reveal, freeze or exclude a user? & Nobody & At least one party, at will & 20\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}

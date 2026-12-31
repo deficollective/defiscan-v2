@@ -1,0 +1,13 @@
+\newcommand{\fvcriterion}[7]{%
+  \par\Needspace{7\baselineskip}\medskip\noindent\textbf{Criterion #1: #2} \textit{(weight #3)}\nopagebreak
+  \begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\labelwidth}{0pt}\setlength{\itemindent}{0pt}\setlength{\topsep}{2pt}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
+    \item \textit{Yes.} #4
+    \item \textit{Partial.} #5
+    \item \textit{No.} #6
+    \item \textit{n/a when} #7
+  \end{list}}
+
+% Open questions for the authors, printed in red. Set \shownotesfalse to hide them.
+\newif\ifshownotes
+\shownotestrue
+\newcommand{\authornote}[1]{\ifshownotes\textcolor{red!70!black}{\textbf{[Authors: #1]}}\fi}

@@ -1,0 +1,50 @@
+\section{The five control axes}
+\label{sec:control}
+Contract discovery walks the contract graph from a few seed addresses and lists every permissioned function. A researcher confirms which of them can affect funds and who can call them. The five scores below are computed from that record.
+
+\subsection{Admin Control}
+\label{sec:admin}
+\emph{What can one admin key do to user funds?} An admin is an address or a contract that holds a permission reaching funds. Revoked permissions are left out, as are contracts with fixed code that nobody controls. Each admin $a$ gets two numbers. The key risk $k_a$ measures how hard the admin is to compromise~\citep{gupta2025}. It is 1 for a single key and for a multisig in which one signer suffices. For a multisig with threshold $t$ it is $\max(0.35,\ 1-0.15\,(t-1))$, and for a contract, such as an on-chain governance executor, it is 0.5. The fund share $f_a$ is the value the admin's functions can reach, divided by $T$. A function behind a delay counts for less, because users can see the change coming and leave~\citep{friedman2026}: its value is multiplied by 0.7 for a delay of at least one day, by 0.4 for at least three days and by 0 for seven days or more. The score is set by the worst admin:
+\begin{equation}
+  \mathrm{AdminControl} \;=\; 100\,\bigl(1-\max_a\, k_a f_a\bigr).
+  \label{eq:admin}
+\end{equation}
+A protocol with no such admin scores 100, and so does one whose admins all act behind a seven-day delay. The size of a multisig matters as well as its threshold: a multisig that holds a permission reaching funds without a delay is reported with its number of signers, and only one that meets the Security Council definition below counts toward Stage~1 (Section~\ref{sec:stages}).
+
+\paragraph{Security Council.} A Security Council is a multisig with at least 7 signers and a threshold of at least 51\,\%. At least half of its signers are not insiders, and all of them are publicly announced. An insider is anyone who develops, maintains or operates the protocol. A council can act fast in an emergency, as when Arbitrum's Security Council froze stolen funds~\citep{green2026}; the signer rules limit who holds that power~\citep{shin2026}.
+
+\subsection{Dependencies}
+\emph{Which parts of the protocol depend on an external party, such as an oracle or a bridge, and how much value depends on each?} External contracts the funds depend on, including shared contracts such as an approval manager~\citep{permit2}, are grouped by the entity that runs them~\citep{kiepuszewski2025}. Each entity has an exposure: the share of $T$ that depends on it. With $w$ the largest exposure and $r$ the sum of the others,
+\begin{equation}
+  \mathrm{Dependencies} \;=\; 100\,(1-0.65\,w)\;-\;7.5\sqrt{r},
+  \label{eq:deps}
+\end{equation}
+kept between 0 and 100. The largest dependency dominates, and the square root makes many small dependencies cost less than one large one. A protocol with no external dependency scores 100. One whose entire value depends on a single party scores 35.
+
+\subsection{Access}
+\emph{How many independent frontends exist, and do they leak user data?} The number of independent frontends sets a base of 20 for none, 50 for one and 80 for two or more. In practice users rarely spread across three or more frontends at the same time; what matters is a working alternative when the official one fails. Dedicated instructions for self-hosting a frontend add 20 points, up to a base of 100: with them, anyone can deploy an independent frontend, for example with an LLM's help. If the only frontend goes offline or blocks a user, the funds stay reachable only through direct contract calls~\citep{siqueira2026}. Each frontend is then rated pass, partial or fail on four privacy attributes, two of them adapted from Walletbeat, from the network requests it makes by default (Table~\ref{tab:frontend})~\citep{walletbeatstages,ryager2026}. Address correlation is the cross-origin tracking that web3 frontends reintroduce~\citep{denhartog2026}, and RPC disclosure is what a read reveals to the provider~\citep{morris2026}. A frontend's rating is its worst attribute. The best-rated frontend sets a multiplier $m$ of 1.0 for pass, 0.85 for partial or 0.7 for fail, and
+\begin{equation}
+  \mathrm{Access} \;=\; \mathrm{base}\times m .
+  \label{eq:access}
+\end{equation}
+Taking the best frontend means a protocol with two leaky frontends scores 56, below one with a single clean frontend and self-hosting instructions at 70. A protocol with no frontend keeps $m=1$. A frontend that is not yet rated is treated as failing ($m=0.7$) until rated.
+
+\input{tables/frontend-attributes}
+
+\subsection{Verifiability}
+\emph{Can anyone check the code?} This axis adds four parts (Table~\ref{tab:verifiability}). Verified source carries 70 of the 100 points because nothing else can be checked without it. Source counts as verified on a public verifier: Sourcify, Blockscout, Etherscan or another member of the Verifier Alliance~\citep{sourcify,vera}. Verification services can be abused~\citep{ma_verification}, so the report links the match for anyone to recheck. When the share of verified source is unknown it is taken as 80\,\%, which gives 56 points. A smaller codebase scores higher because it is easier to review and audit. An audit counts when its report is public and covers the deployed code. Audits score by number, with diminishing returns after the first, a design choice~\citep{fish2023,cvh2024}. The bug-bounty steps assume the median pool rewards of 2026, about \$30\,000 to \$40\,000 on Immunefi, Code4rena and Sherlock, so a bounty of \$75\,000 or more earns full marks. We assume protocols receive less funding than in earlier years and so have smaller security budgets, while low-cost review tools have improved.
+\begin{equation}
+  \mathrm{Verifiability} \;=\; 70\,s + 10\,a + 10\,c + 10\,b .
+  \label{eq:verifiability}
+\end{equation}
+Here $s$ is the share of the protocol whose source is verified, and $a$, $c$ and $b$ are the audit, codebase-size and bug-bounty points of Table~\ref{tab:verifiability} divided by 10.
+
+\input{tables/verifiability}
+
+\subsection{Governance}
+\emph{How much can a vote move, and how fast?} Let $g$ be the largest share of $T$ that a governance-controlled admin can reach, and $d$ the time between a proposal and its execution: the proposal period plus the execution delay. A delay of one day or less mitigates nothing and a delay of ten days or more mitigates everything, linearly in between:
+\begin{equation}
+  \mathrm{Governance} \;=\; 100\,(1-g\,\mu),\qquad \mu=\min\Bigl(1,\ \max\Bigl(0,\ 1-\frac{d-1}{9}\Bigr)\Bigr),
+  \label{eq:gov}
+\end{equation}
+with $d$ in days. A vote that is executed off-chain has no on-chain enforcement, so the axis takes the Admin Control score of whoever executes it. A protocol whose governance process is not documented is scored as the worst case, $g=1$ and $\mu=1$, and gets 0. A protocol with no governance-controlled admin scores 100. Dual governance, which lets holders delay a proposal and exit, and DAO security dashboards are evidence a researcher may read; they do not enter the formula \citep{ganor2025,anticapture}.

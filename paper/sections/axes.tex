@@ -1,0 +1,7 @@
+\section{The seven axes}
+\label{sec:axes}
+Each axis answers one question with an integer from 0 to 100, where higher is better (Table~\ref{tab:axes}).
+
+\input{tables/axes}
+
+Admin Control and Governance score their single worst case. Dependencies combines the largest exposure with the sum of the rest; Access multiplies a base by the best frontend's rating; Verifiability, Formal Verification and Privacy add weighted parts. A score falls in one of three bands, identical on every axis: \emph{low risk} from 75 to 100, \emph{medium risk} from 40 to 74, and \emph{high risk} from 0 to 39. The bands share their thresholds with the stages: Stage~1 asks for 40 or more on the control axes and Stage~2 for 75 or more on every axis drawn (Section~\ref{sec:stages}). Formal Verification has no score until someone has searched for a proof. Privacy is graded for every protocol and drawn as an axis only when the protocol promises privacy. Value $T$ is the funds held in the protocol's contracts at the daily snapshot, in dollars: its TVL. The market value of the protocol's own token is reported beside $T$ but is not part of $T$, so issuing or re-pricing a token cannot move a score. A share is always capped at 1.

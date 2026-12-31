@@ -1,0 +1,23 @@
+\begin{table}[!htb]
+\caption{What the Formal Verification axis grades. Points are in brackets and add up to the weight.}
+\label{tab:fvcomponents}
+\centering\footnotesize
+\begin{tabular}{@{}L{.11}L{.32}L{.44}R{.075}@{}}
+\toprule
+Graded & Question & Checks & Weight \\
+\midrule
+Spec & Is the spec public, mapped to the requirements, reviewed by someone other than its author, and does it catch injected bugs? &
+\tabitem Public, mapped to the requirements and independently reviewed (15).
+\tabitem Catches bugs injected into the code (20). & 35 \\
+\addlinespace
+Proof & Is every critical property proved, with every assumption named and tested, including what the contract calls? &
+\tabitem Every critical property proved, with a result reported for each (15).
+\tabitem Assumptions named and tested (10).
+\tabitem External calls proved or named as assumptions (10). & 35 \\
+\addlinespace
+Deployment & Is the code that was proved the code that is deployed, and is it re-proved on every change? &
+\tabitem The proved code is the deployed code (10).
+\tabitem Re-proved on every change, and the spec reviewed within 24 months (20). & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
